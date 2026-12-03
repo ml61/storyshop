@@ -1,0 +1,26 @@
+{
+  "name": "storyshop-demo",
+  "private": true,
+  "type": "module",
+  "description": "Storyshop: a mini shoppable-video & live-shopping SDK (React + TypeScript + Firebase/GCP). Interview demo for Terrific.",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "npm run build:dev -w @storyshop/sdk && (npm run watch -w @storyshop/sdk & npm run dev -w @storyshop/web)",
+    "build": "npm run build -w @storyshop/sdk && npm run build -w @storyshop/web",
+    "preview": "npm run build && npm run preview -w @storyshop/web",
+    "typecheck": "tsc -p packages/sdk --noEmit && tsc -p apps/web --noEmit",
+    "seed": "node scripts/seed.ts",
+    "deploy": "npm run build && npx firebase-tools deploy --only hosting,firestore:rules"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1"
+  }
+}

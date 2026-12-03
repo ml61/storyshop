@@ -1,0 +1,50 @@
+rules_version = '2';
+
+// Storyshop demo rules.
+// Shoppers (SDK, unauthenticated) can: read store config + live state, post validated chat,
+// send hearts (+1 only), heartbeat their own presence doc, and append validated analytics events.
+// DEMO SHORTCUT: Studio writes (store config, live control) are open too. Production would gate them
+// behind Firebase Auth custom claims (request.auth.token.role == 'host') and add App Check for the SDK.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /stores/{storeId} {
+      allow read: if true;
+      allow write: if true; // DEMO: Studio / seed script. Prod: isHost(storeId)
+
+      match /live/{docId} {
+        allow read: if true;
+        allow create: if true; // DEMO: Studio
+        allow update: if heartOnly() || true; // DEMO: Studio. Prod: heartOnly() || isHost(storeId)
+      }
+
+      match /chat/{msgId} {
+        allow read: if true;
+        allow create: if request.resource.data.keys().hasOnly(['name', 'text', 'role', 'ts'])
+          && request.resource.data.text is string
+          && request.resource.data.text.size() > 0
+          && request.resource.data.text.size() <= 200
+          && request.resource.data.role in ['viewer', 'host'];
+        allow delete: if true; // DEMO: Studio "clear chat"
+      }
+
+      match /viewers/{anonId} {
+        allow read: if true;
+        allow write: if request.resource == null
+          || request.resource.data.keys().hasOnly(['lastSeen']);
+      }
+
+      match /events/{eventId} {
+        allow read: if true; // DEMO: Studio dashboard. Prod: isHost(storeId)
+        allow create: if request.resource.data.storeId == storeId
+          && request.resource.data.name is string
+          && request.resource.data.ts is int;
+        allow delete: if true; // DEMO: Studio "clear events"
+      }
+    }
+
+    function heartOnly() {
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly(['hearts'])
+        && request.resource.data.hearts == resource.data.hearts + 1;
+    }
+  }
+}

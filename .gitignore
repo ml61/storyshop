@@ -1,0 +1,7 @@
+node_modules
+dist
+apps/web/public/sdk
+.env.local
+.firebase
+*.log
+.DS_Store

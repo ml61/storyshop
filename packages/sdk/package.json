@@ -1,0 +1,24 @@
+{
+  "name": "@storyshop/sdk",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Embeddable shoppable stories + live shopping SDK. Tiny loader, lazy React widgets in Shadow DOM, Firestore realtime.",
+  "exports": {
+    "./types": "./src/types.ts",
+    "./catalog": "./src/catalog.ts",
+    "./live": "./src/backend/live.ts",
+    "./env": "./src/env.ts"
+  },
+  "scripts": {
+    "build": "vite build --bypass-lock",
+    "build:dev": "vite build --bypass-lock --mode development",
+    "watch": "vite build --watch --bypass-lock --mode development"
+  },
+  "dependencies": {
+    "firebase": "^13.4.0",
+    "hls.js": "^1.7.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  }
+}

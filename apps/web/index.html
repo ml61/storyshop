@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lumen · The Party Edit</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26' font-family='Georgia'>L</text></svg>" />
+
+    <!-- Merchant's own analytics (stand-in for GTM / GA4). Storyshop pushes GA4 ecommerce events here. -->
+    <script>window.dataLayer = window.dataLayer || [];</script>
+
+    <!-- ============ STORYSHOP SDK: the only thing a merchant adds ============ -->
+    <script type="module" src="/sdk/storyshop.js" data-store="lumen" data-debug async vite-ignore></script>
+    <!-- ======================================================================= -->
+
+    <script type="module" src="/src/store.ts"></script>
+  </head>
+  <body>
+    <div class="promo">Party season edit is here · Free shipping over €50 · <b>Watch &amp; shop live this Thursday</b></div>
+
+    <header class="nav">
+      <a class="logo" href="/">LUMEN</a>
+      <nav>
+        <a href="#">New in</a><a href="#">Dresses</a><a href="#">Party</a><a href="#">Accessories</a><a href="#">Sale</a>
+      </nav>
+      <div class="nav__icons">
+        <a href="/studio/" class="studio-link" title="Storyshop Studio (vendor dashboard)">Studio ↗</a>
+        <button class="bag" id="bag-btn" aria-label="Open bag">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 7h12l1 13H5L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+          <span id="bag-count" class="bag__count" hidden>0</span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero__copy">
+          <p class="eyebrow">Autumn / Winter 26</p>
+          <h1>The Party<br /><em>Edit</em></h1>
+          <p class="hero__lead">Sequins, satin and statement gold. Styled by our community, shoppable straight from the video.</p>
+          <div class="hero__ctas">
+            <a class="btn" href="#trending">Shop the edit</a>
+            <button class="btn btn--ghost" id="watch-btn">▶ Watch &amp; shop</button>
+          </div>
+        </div>
+        <div class="hero__art">
+          <img class="hero__img hero__img--a" src="https://assets.mixkit.co/videos/39894/39894-thumb-720-0.jpg" alt="Model in a red dress" />
+          <img class="hero__img hero__img--b" src="https://assets.mixkit.co/videos/52278/52278-thumb-720-0.jpg" alt="Model in a white dress" />
+        </div>
+      </section>
+
+      <section class="cats">
+        <a href="#"><img src="https://images.pexels.com/photos/32054829/pexels-photo-32054829.jpeg?auto=compress&cs=tinysrgb&w=600" alt="" loading="lazy" /><span>Dresses</span></a>
+        <a href="#"><img src="https://images.pexels.com/photos/15576203/pexels-photo-15576203.jpeg?auto=compress&cs=tinysrgb&w=600" alt="" loading="lazy" /><span>Tops</span></a>
+        <a href="#"><img src="https://images.pexels.com/photos/7953286/pexels-photo-7953286.jpeg?auto=compress&cs=tinysrgb&w=600" alt="" loading="lazy" /><span>Bags</span></a>
+        <a href="#"><img src="https://images.pexels.com/photos/15785528/pexels-photo-15785528.jpeg?auto=compress&cs=tinysrgb&w=600" alt="" loading="lazy" /><span>Jewellery</span></a>
+      </section>
+
+      <!-- Storyshop placeholder #1: shoppable stories carousel (lazy-loaded on scroll) -->
+      <div data-storyshop="party-stories"></div>
+
+      <section class="trending" id="trending">
+        <div class="section-head">
+          <h2>Trending now</h2>
+          <p>Every product with ▶ has a shoppable video. That's <code>Storyshop.open(storyId)</code>.</p>
+        </div>
+        <div class="grid" id="grid"></div>
+      </section>
+
+      <!-- Storyshop placeholder #2: live shopping (Firestore realtime, lazy) -->
+      <div data-storyshop="live"></div>
+
+      <section class="values">
+        <div><b>Free returns</b><span>30 days, no questions</span></div>
+        <div><b>Ships in 24h</b><span>From our Lisbon studio</span></div>
+        <div><b>Pay in 3</b><span>Interest-free</span></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span class="logo logo--sm">LUMEN</span>
+      <p>A fictional demo store for the Storyshop SDK. Media: Mixkit &amp; Pexels.</p>
+    </footer>
+
+    <aside class="drawer" id="drawer" aria-hidden="true">
+      <div class="drawer__panel">
+        <header><h3>Your bag</h3><button id="drawer-close" aria-label="Close">✕</button></header>
+        <ul id="lines"></ul>
+        <div class="drawer__foot">
+          <p class="drawer__video" id="video-rev"></p>
+          <div class="drawer__total"><span>Subtotal</span><b id="subtotal">€0.00</b></div>
+          <button class="btn btn--block" id="host-checkout">Checkout</button>
+        </div>
+      </div>
+    </aside>
+    <div class="toast" id="toast" role="status"></div>
+  </body>
+</html>
